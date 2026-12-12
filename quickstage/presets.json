@@ -1,0 +1,526 @@
+{
+  "schema": "quickstage.presets/1",
+  "units": {
+    "angles": "degrees",
+    "distance": "multiples of R",
+    "size": "multiples of R"
+  },
+  "constants": {
+    "R_min_m": 0.05,
+    "base_watts_per_m2": 36.95,
+    "base_watts_note": "Calibrated live (spec 1.4) in Blender 4.2.23 Cycles, 128 spp, AgX, exposure 0: clean_commercial key only on an 18% grey sphere (radius 0.5 m) reads 0.45 scene-linear, with spread_comp applied. Initial estimate was 40.0.",
+    "elevation_limits_deg": [
+      -10,
+      89
+    ],
+    "gobo_card_distance_frac": 0.6,
+    "gobo_max_key_spread_deg": 60,
+    "gradient_angle_note": "0=top of softbox dimmer, 90=local +X side dimmer, 180=bottom dimmer, 270=local -X dimmer. null for RADIAL.",
+    "gobo_scale_note": "Pattern frequency across card width: slats (Venetian Blinds), panes per axis (Window Mullions), noise scale (Dappled Foliage).",
+    "spread_comp_table": {
+      "10": 0.00295,
+      "15": 0.0063,
+      "20": 0.01092,
+      "25": 0.01683,
+      "30": 0.02404,
+      "35": 0.03254,
+      "40": 0.04236,
+      "45": 0.0535,
+      "50": 0.06599,
+      "60": 0.0951,
+      "70": 0.12983,
+      "80": 0.17046,
+      "90": 0.21722,
+      "100": 0.2705,
+      "120": 0.39816,
+      "140": 0.55777,
+      "160": 0.75542,
+      "170": 0.87105,
+      "180": 1
+    },
+    "spread_comp_note": "Measured live in Blender 4.2.23 Cycles (spec 1.4 step 5): on-axis value at spread 180 divided by on-axis value at spread s, small emitter. Energy is multiplied by the interpolated factor for the light's effective spread."
+  },
+  "default_preset": "clean_commercial",
+  "presets": [
+    {
+      "id": "clean_commercial",
+      "label": "Clean Commercial",
+      "intent": "Crisp, balanced packshot. Large square key, broad fill, thin rim for separation, neutral grey cyc.",
+      "lights": {
+        "key": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": -40,
+          "elevation_deg": 35,
+          "distance_mult": 3.2,
+          "size_mult": 1,
+          "size_x_mult": 2.2,
+          "size_y_mult": 2.2,
+          "intensity_ratio": 1,
+          "kelvin": 6500,
+          "spread_deg": 160,
+          "edge_feathering": 0.45,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.3,
+          "gradient_angle_deg": 180
+        },
+        "fill": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 55,
+          "elevation_deg": 15,
+          "distance_mult": 3.8,
+          "size_mult": 1,
+          "size_x_mult": 3,
+          "size_y_mult": 2,
+          "intensity_ratio": 0.3,
+          "kelvin": 6500,
+          "spread_deg": 180,
+          "edge_feathering": 0.8,
+          "gradient_type": "RADIAL",
+          "gradient_rolloff": 0.2,
+          "gradient_angle_deg": null
+        },
+        "rim": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 150,
+          "elevation_deg": 30,
+          "distance_mult": 3.4,
+          "size_mult": 1,
+          "size_x_mult": 0.6,
+          "size_y_mult": 2.6,
+          "intensity_ratio": 0.7,
+          "kelvin": 6800,
+          "spread_deg": 90,
+          "edge_feathering": 0.35,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.35,
+          "gradient_angle_deg": 180
+        }
+      },
+      "cyc": {
+        "color_hex": "#9E9E9E",
+        "roughness": 0.65,
+        "shadow_catcher": false,
+        "color_srgb": [
+          0.6196,
+          0.6196,
+          0.6196
+        ],
+        "color_linear": [
+          0.3419,
+          0.3419,
+          0.3419
+        ]
+      },
+      "gobo": {
+        "enabled": false,
+        "pattern": "Venetian Blinds",
+        "scale": 9,
+        "rotation_deg": 0,
+        "edge_softness": 0.3
+      }
+    },
+    {
+      "id": "dramatic_rim",
+      "label": "Dramatic Rim",
+      "intent": "High-contrast hero reveal. Tight key, almost no fill, hot strip rim, dark charcoal cyc, linear-gradient softboxes for sleek metal/glass highlights.",
+      "lights": {
+        "key": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": -35,
+          "elevation_deg": 20,
+          "distance_mult": 3.6,
+          "size_mult": 1,
+          "size_x_mult": 1.2,
+          "size_y_mult": 1.6,
+          "intensity_ratio": 1,
+          "kelvin": 5600,
+          "spread_deg": 70,
+          "edge_feathering": 0.3,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.55,
+          "gradient_angle_deg": 180
+        },
+        "fill": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 60,
+          "elevation_deg": 5,
+          "distance_mult": 4.5,
+          "size_mult": 1,
+          "size_x_mult": 2,
+          "size_y_mult": 2,
+          "intensity_ratio": 0.06,
+          "kelvin": 5000,
+          "spread_deg": 180,
+          "edge_feathering": 0.9,
+          "gradient_type": "RADIAL",
+          "gradient_rolloff": 0.5,
+          "gradient_angle_deg": null
+        },
+        "rim": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 135,
+          "elevation_deg": 35,
+          "distance_mult": 3.2,
+          "size_mult": 1,
+          "size_x_mult": 0.45,
+          "size_y_mult": 3,
+          "intensity_ratio": 1.8,
+          "kelvin": 6200,
+          "spread_deg": 45,
+          "edge_feathering": 0.25,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.5,
+          "gradient_angle_deg": 0
+        }
+      },
+      "cyc": {
+        "color_hex": "#1E1F22",
+        "roughness": 0.35,
+        "shadow_catcher": false,
+        "color_srgb": [
+          0.1176,
+          0.1216,
+          0.1333
+        ],
+        "color_linear": [
+          0.013,
+          0.0137,
+          0.016
+        ]
+      },
+      "gobo": {
+        "enabled": false,
+        "pattern": "Venetian Blinds",
+        "scale": 9,
+        "rotation_deg": 0,
+        "edge_softness": 0.3
+      }
+    },
+    {
+      "id": "warm_lifestyle",
+      "label": "Warm Lifestyle",
+      "intent": "Inviting editorial/CPG warmth. Large golden key with broad radial falloff, cool sky fill, warm cream-sand cyc.",
+      "lights": {
+        "key": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": -50,
+          "elevation_deg": 40,
+          "distance_mult": 3,
+          "size_mult": 1,
+          "size_x_mult": 3,
+          "size_y_mult": 2.4,
+          "intensity_ratio": 1,
+          "kelvin": 4000,
+          "spread_deg": 180,
+          "edge_feathering": 0.85,
+          "gradient_type": "RADIAL",
+          "gradient_rolloff": 0.35,
+          "gradient_angle_deg": null
+        },
+        "fill": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 70,
+          "elevation_deg": 20,
+          "distance_mult": 3.6,
+          "size_mult": 1,
+          "size_x_mult": 3.5,
+          "size_y_mult": 2.5,
+          "intensity_ratio": 0.45,
+          "kelvin": 6500,
+          "spread_deg": 180,
+          "edge_feathering": 0.9,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.3,
+          "gradient_angle_deg": 90
+        },
+        "rim": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 160,
+          "elevation_deg": 35,
+          "distance_mult": 3.5,
+          "size_mult": 1,
+          "size_x_mult": 1.2,
+          "size_y_mult": 2.2,
+          "intensity_ratio": 0.55,
+          "kelvin": 4200,
+          "spread_deg": 120,
+          "edge_feathering": 0.6,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.3,
+          "gradient_angle_deg": 180
+        }
+      },
+      "cyc": {
+        "color_hex": "#D9C7A8",
+        "roughness": 0.8,
+        "shadow_catcher": false,
+        "color_srgb": [
+          0.851,
+          0.7804,
+          0.6588
+        ],
+        "color_linear": [
+          0.6939,
+          0.5711,
+          0.3916
+        ]
+      },
+      "gobo": {
+        "enabled": false,
+        "pattern": "Venetian Blinds",
+        "scale": 9,
+        "rotation_deg": 0,
+        "edge_softness": 0.3
+      }
+    },
+    {
+      "id": "high_key_packshot",
+      "label": "High-Key Packshot",
+      "intent": "Bright e-commerce white sweep. Big overhead-ish key, near-equal fill (about 1.25:1), bright backlight wrap, near-white cyc, Shadow Catcher ON for alpha comps.",
+      "lights": {
+        "key": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": -25,
+          "elevation_deg": 45,
+          "distance_mult": 3,
+          "size_mult": 1,
+          "size_x_mult": 3.2,
+          "size_y_mult": 3.2,
+          "intensity_ratio": 1,
+          "kelvin": 6500,
+          "spread_deg": 180,
+          "edge_feathering": 0.9,
+          "gradient_type": "RADIAL",
+          "gradient_rolloff": 0.15,
+          "gradient_angle_deg": null
+        },
+        "fill": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 35,
+          "elevation_deg": 20,
+          "distance_mult": 3.2,
+          "size_mult": 1,
+          "size_x_mult": 3,
+          "size_y_mult": 2.2,
+          "intensity_ratio": 0.8,
+          "kelvin": 6500,
+          "spread_deg": 180,
+          "edge_feathering": 0.9,
+          "gradient_type": "RADIAL",
+          "gradient_rolloff": 0.1,
+          "gradient_angle_deg": null
+        },
+        "rim": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 165,
+          "elevation_deg": 40,
+          "distance_mult": 3.3,
+          "size_mult": 1,
+          "size_x_mult": 2.5,
+          "size_y_mult": 1.8,
+          "intensity_ratio": 0.6,
+          "kelvin": 6500,
+          "spread_deg": 160,
+          "edge_feathering": 0.9,
+          "gradient_type": "RADIAL",
+          "gradient_rolloff": 0.1,
+          "gradient_angle_deg": null
+        }
+      },
+      "cyc": {
+        "color_hex": "#F9F9F9",
+        "roughness": 0.85,
+        "shadow_catcher": true,
+        "color_srgb": [
+          0.9765,
+          0.9765,
+          0.9765
+        ],
+        "color_linear": [
+          0.9473,
+          0.9473,
+          0.9473
+        ]
+      },
+      "gobo": {
+        "enabled": false,
+        "pattern": "Venetian Blinds",
+        "scale": 9,
+        "rotation_deg": 0,
+        "edge_softness": 0.3
+      }
+    },
+    {
+      "id": "moody_tech",
+      "label": "Moody Tech",
+      "intent": "Sleek industrial/hardware look. Cool-neutral tight key with strong linear gradient, high-Kelvin strip rim from the opposite side, dark slate cyc.",
+      "lights": {
+        "key": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": -45,
+          "elevation_deg": 25,
+          "distance_mult": 3.4,
+          "size_mult": 1,
+          "size_x_mult": 1.1,
+          "size_y_mult": 2.2,
+          "intensity_ratio": 1,
+          "kelvin": 6300,
+          "spread_deg": 60,
+          "edge_feathering": 0.25,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.7,
+          "gradient_angle_deg": 20
+        },
+        "fill": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 70,
+          "elevation_deg": 10,
+          "distance_mult": 4.2,
+          "size_mult": 1,
+          "size_x_mult": 1.8,
+          "size_y_mult": 1.8,
+          "intensity_ratio": 0.12,
+          "kelvin": 7000,
+          "spread_deg": 120,
+          "edge_feathering": 0.7,
+          "gradient_type": "RADIAL",
+          "gradient_rolloff": 0.4,
+          "gradient_angle_deg": null
+        },
+        "rim": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": -140,
+          "elevation_deg": 30,
+          "distance_mult": 3.3,
+          "size_mult": 1,
+          "size_x_mult": 0.5,
+          "size_y_mult": 2.8,
+          "intensity_ratio": 1.5,
+          "kelvin": 8000,
+          "spread_deg": 50,
+          "edge_feathering": 0.2,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.6,
+          "gradient_angle_deg": 0
+        }
+      },
+      "cyc": {
+        "color_hex": "#2B3340",
+        "roughness": 0.4,
+        "shadow_catcher": false,
+        "color_srgb": [
+          0.1686,
+          0.2,
+          0.251
+        ],
+        "color_linear": [
+          0.0242,
+          0.0331,
+          0.0513
+        ]
+      },
+      "gobo": {
+        "enabled": false,
+        "pattern": "Venetian Blinds",
+        "scale": 9,
+        "rotation_deg": 0,
+        "edge_softness": 0.3
+      }
+    },
+    {
+      "id": "sunlit_window",
+      "label": "Sunlit Window",
+      "intent": "Natural directional sun through a window. Small distant warm key with tight spread, Window Mullions gobo ON, cool soft bounce fill, warm plaster cyc.",
+      "lights": {
+        "key": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": -60,
+          "elevation_deg": 30,
+          "distance_mult": 5.5,
+          "size_mult": 1.0,
+          "size_x_mult": 0.2,
+          "size_y_mult": 0.2,
+          "intensity_ratio": 1,
+          "kelvin": 5000,
+          "spread_deg": 35,
+          "edge_feathering": 0.1,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.15,
+          "gradient_angle_deg": 180
+        },
+        "fill": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 50,
+          "elevation_deg": 15,
+          "distance_mult": 4,
+          "size_mult": 1,
+          "size_x_mult": 3,
+          "size_y_mult": 2.5,
+          "intensity_ratio": 0.22,
+          "kelvin": 7200,
+          "spread_deg": 180,
+          "edge_feathering": 0.9,
+          "gradient_type": "RADIAL",
+          "gradient_rolloff": 0.4,
+          "gradient_angle_deg": null
+        },
+        "rim": {
+          "enabled": true,
+          "shape": "RECTANGLE",
+          "azimuth_deg": 150,
+          "elevation_deg": 25,
+          "distance_mult": 4,
+          "size_mult": 1,
+          "size_x_mult": 1.4,
+          "size_y_mult": 2,
+          "intensity_ratio": 0.35,
+          "kelvin": 5200,
+          "spread_deg": 90,
+          "edge_feathering": 0.5,
+          "gradient_type": "LINEAR",
+          "gradient_rolloff": 0.3,
+          "gradient_angle_deg": 180
+        }
+      },
+      "cyc": {
+        "color_hex": "#E8DFD0",
+        "roughness": 0.9,
+        "shadow_catcher": false,
+        "color_srgb": [
+          0.9098,
+          0.8745,
+          0.8157
+        ],
+        "color_linear": [
+          0.807,
+          0.7379,
+          0.6308
+        ]
+      },
+      "gobo": {
+        "enabled": true,
+        "pattern": "Window Mullions",
+        "scale": 3,
+        "rotation_deg": 12,
+        "edge_softness": 0.25
+      }
+    }
+  ]
+}

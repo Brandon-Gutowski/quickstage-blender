@@ -1,0 +1,36 @@
+schema_version = "1.0.0"
+
+id = "quickstage"
+version = "1.0.0"
+name = "Studio Softbox & Gobo Quick-Stage"
+tagline = "One-click procedural Cycles softbox studio with gobo and cyc"
+maintainer = "Brandon Gutowski"
+type = "add-on"
+
+tags = ["Lighting", "Render"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+copyright = ["2026 Brandon Gutowski"]
+
+platforms = ["windows-x64", "windows-arm64", "macos-x64", "macos-arm64", "linux-x64"]
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "*.pyc",
+  "/.git/",
+  "/tests/",
+  "*.zip",
+  "*.png",
+  "*.jpg",
+  "*.jpeg",
+  "*.exr",
+  "*.hdr",
+  "*.tif",
+  "*.tiff",
+  "*.bmp",
+  "*.tga",
+  "*.webp",
+]
